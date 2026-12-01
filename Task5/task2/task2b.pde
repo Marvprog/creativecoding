@@ -1,0 +1,33 @@
+class Mover {
+  PVector location;
+  PVector velocity;
+  PVector acceleration = new PVector(0, 0);
+
+  float angle = 0;
+
+  Mover() {
+    float rndVelScale = 5;
+    location = new PVector(random(width), random(height));
+    velocity = new PVector(random(-rndVelScale, rndVelScale), random(-rndVelScale, rndVelScale));
+  }
+
+  void checkEdges() {
+    if ((location.x > width) || (location.x < 0)) {
+      velocity.x = -velocity.x;
+    }
+    if ((location.y > height) || (location.y < 0)) {
+      velocity.y = -velocity.y;
+    }
+  }
+
+
+  void update() {
+    velocity.add(acceleration);
+    velocity.limit(10);
+    location.add(velocity);
+
+    angle = atan2(velocity.y, velocity.x);
+
+    checkEdges();
+  }
+}

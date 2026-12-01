@@ -13,7 +13,7 @@ color random(color[] colors) {
 }
 
 void draw() {
-  final int pixelSize = 2;
+  final int pixelSize = 6;
   final int invaderPixels = 15;
   final int borderSize = 4;
 
