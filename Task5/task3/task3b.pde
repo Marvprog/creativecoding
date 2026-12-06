@@ -1,35 +1,44 @@
 class Particle {
-  PVector location = new PVector(0, 0);
-  PVector velocity = new PVector(0, 0);
-  PVector acceleration = new PVector(0, 0);
 
-  float mass = 1;
-  float lifespan = 255;
-  float hue = 0;
+  PVector location;
+  PVector velocity;
+  PVector acceleration;
 
-  void applyForce(PVector force_) {
-    acceleration.add(PVector.div(force_, mass));
-  }
+  float lifespan;
+  float hue;
 
-  boolean isDead() {
-    return lifespan < 0;
+  Particle() {
+    reset();
   }
 
   void reset() {
-    location.mult(0);
-    velocity.mult(0);
-    acceleration.mult(0);
-    mass = 1;
+    location = new PVector(width / 2 + random(-15, 15), height);
+    velocity = new PVector(random(-1, 1), random(-6, -3));
+    acceleration = new PVector(0, 0);
+
     lifespan = 255;
-    hue = 0;
+
+    // Farbton abhängig von der vergangenen Zeit
+    hue = (millis() * 0.01) % 255;
   }
 
-  void update(float lifeLoss) {
+  void update() {
     velocity.add(acceleration);
     velocity.limit(10);
     location.add(velocity);
-    acceleration.mult(0);
 
-    lifespan -= lifeLoss;
+    lifespan -= 3;
+  }
+
+  void show() {
+    // Leuchteffekt mit wechselnder Farbe
+    for (int s = 80; s > 0; s -= 8) {
+      fill(hue, 255, 255, lifespan / 255 * 12);
+      circle(location.x, location.y, s);
+    }
+  }
+
+  boolean isDead() {
+    return lifespan <= 0;
   }
 }
